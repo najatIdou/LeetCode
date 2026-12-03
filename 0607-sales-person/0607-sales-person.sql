@@ -1,0 +1,2 @@
+# Write your MySQL query statement below
+SELECT s.name FROM SalesPerson s LEFT JOIN Orders o ON o.sales_id=s.sales_id WHERE NOT EXISTS (SELECT 1 FROM Orders o2 JOIN Company c ON o2.com_id = c.com_id WHERE o2.sales_id = s.sales_id AND c.name LIKE 'RED') GROUP BY s.sales_id;
