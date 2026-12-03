@@ -1,0 +1,2 @@
+# Write your MySQL query statement below
+SELECT customer_number FROM Orders GROUP BY customer_number HAVING count(*) = (SELECT MAX(total) FROM (SELECT count(*) AS total from Orders GROUP BY customer_number)as t) ORDER BY customer_number DESC LIMIT 1; 
